@@ -1,0 +1,48 @@
+<div class="tareas-servicio-container">
+  <h2>Tareas desde Servicio</h2>
+  <p class="subtitulo">Las tareas se obtienen del TareasService</p>
+
+  <div class="agregar-tarea-form">
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="nuevoTitulo"
+        placeholder="Título de la tarea"
+        (keyup.enter)="agregarTarea()"
+      />
+      <input
+        type="text"
+        [(ngModel)]="nuevaDescripcion"
+        placeholder="Descripción (opcional)"
+        (keyup.enter)="agregarTarea()"
+      />
+    </div>
+    <button class="btn-agregar" (click)="agregarTarea()">Agregar Tarea</button>
+  </div>
+
+  <div class="tareas-grid">
+    <div *ngFor="let tarea of tareas" class="tarea-card" [class.completada]="tarea.completada">
+      <div class="tarea-header">
+        <input
+          type="checkbox"
+          [checked]="tarea.completada"
+          (change)="toggleCompletada(tarea.id)"
+        />
+        <h3>{{ tarea.titulo }}</h3>
+      </div>
+
+      <p class="descripcion">{{ tarea.descripcion }}</p>
+
+      <div class="tarea-footer">
+        <small class="fecha">{{ tarea.fechaCreacion | date:'short' }}</small>
+        <button class="btn-eliminar" (click)="eliminarTarea(tarea.id)">
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p *ngIf="tareas.length === 0" class="mensaje-vacio">
+    No hay tareas disponibles. ¡Agrega una nueva!
+  </p>
+</div>

@@ -1,0 +1,12 @@
+<div class="saludo-container">
+  <h2>Hola {{nombre || 'Invitado'}}</h2>
+  <div class="input-group">
+    <label for="nombre">Escribe tu nombre:</label>
+    <input
+      id="nombre"
+      type="text"
+      [(ngModel)]="nombre"
+      placeholder="Tu nombre aquí"
+    />
+  </div>
+</div>

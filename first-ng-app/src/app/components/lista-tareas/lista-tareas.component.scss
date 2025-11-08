@@ -1,0 +1,110 @@
+.lista-tareas-container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+
+  h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+  }
+
+  .agregar-tarea {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+
+    input {
+      flex: 1;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+
+      &:focus {
+        outline: none;
+        border-color: #3498db;
+      }
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+
+      &:hover {
+        background-color: #2980b9;
+      }
+    }
+  }
+
+  .tareas-list {
+    list-style: none;
+    padding: 0;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      background-color: #f8f9fa;
+      border-radius: 4px;
+      transition: all 0.3s;
+
+      &:hover {
+        background-color: #e9ecef;
+      }
+
+      &.completada {
+        opacity: 0.6;
+
+        .tarea-titulo {
+          text-decoration: line-through;
+          color: #6c757d;
+        }
+      }
+
+      .tarea-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex: 1;
+
+        input[type="checkbox"] {
+          width: 20px;
+          height: 20px;
+          cursor: pointer;
+        }
+
+        .tarea-titulo {
+          font-size: 1rem;
+        }
+      }
+
+      .btn-eliminar {
+        padding: 0.5rem 1rem;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+
+        &:hover {
+          background-color: #c0392b;
+        }
+      }
+    }
+  }
+
+  .mensaje-vacio {
+    text-align: center;
+    color: #6c757d;
+    padding: 2rem;
+    font-style: italic;
+  }
+}

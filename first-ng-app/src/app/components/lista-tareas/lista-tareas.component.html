@@ -1,0 +1,33 @@
+<div class="lista-tareas-container">
+  <h2>Lista de Tareas</h2>
+
+  <div class="agregar-tarea">
+    <input
+      type="text"
+      [(ngModel)]="nuevaTarea"
+      placeholder="Nueva tarea..."
+      (keyup.enter)="agregarTarea()"
+    />
+    <button (click)="agregarTarea()">Agregar</button>
+  </div>
+
+  <ul class="tareas-list">
+    <li *ngFor="let tarea of tareas" [class.completada]="tarea.completada">
+      <div class="tarea-content">
+        <input
+          type="checkbox"
+          [checked]="tarea.completada"
+          (change)="toggleCompletada(tarea)"
+        />
+        <span class="tarea-titulo">{{ tarea.titulo }}</span>
+      </div>
+      <button class="btn-eliminar" (click)="eliminarTarea(tarea.id)">
+        Eliminar
+      </button>
+    </li>
+  </ul>
+
+  <p *ngIf="tareas.length === 0" class="mensaje-vacio">
+    No hay tareas. ¡Agrega una nueva!
+  </p>
+</div>

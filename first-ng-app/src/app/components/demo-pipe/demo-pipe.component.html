@@ -1,0 +1,47 @@
+<div class="demo-pipe-container">
+  <h2>Demostración del Pipe Capitalizar</h2>
+  <p class="descripcion">Este pipe transforma el texto poniendo la primera letra en mayúscula</p>
+
+  <div class="seccion-interactiva">
+    <h3>Prueba el pipe:</h3>
+    <input
+      type="text"
+      [(ngModel)]="textoOriginal"
+      placeholder="Escribe un texto aquí..."
+    />
+    <div class="resultado">
+      <div class="comparacion">
+        <div class="columna">
+          <h4>Original:</h4>
+          <p class="texto-original">{{ textoOriginal }}</p>
+        </div>
+        <div class="columna">
+          <h4>Con pipe capitalizar:</h4>
+          <p class="texto-transformado">{{ textoOriginal | capitalizar }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seccion-ejemplos">
+    <h3>Ejemplos:</h3>
+    <div class="ejemplos-grid">
+      <div *ngFor="let ejemplo of ejemplos" class="ejemplo-card">
+        <div class="ejemplo-original">
+          <span class="label">Original:</span>
+          <span class="texto">{{ ejemplo }}</span>
+        </div>
+        <div class="flecha">→</div>
+        <div class="ejemplo-transformado">
+          <span class="label">Capitalizado:</span>
+          <span class="texto">{{ ejemplo | capitalizar }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seccion-codigo">
+    <h3>Uso del pipe:</h3>
+    <pre><code>{{ '{{ textoOriginal | capitalizar }}' }}</code></pre>
+  </div>
+</div>
